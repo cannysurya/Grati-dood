@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "standalone",
+  images: {
+    unoptimized: true,
+  },
+  serverExternalPackages: ["better-sqlite3", "sharp"],
   turbopack: {
     rules: {
       "*.css": {
