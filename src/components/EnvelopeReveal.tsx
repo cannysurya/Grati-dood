@@ -279,23 +279,29 @@ export function EnvelopeReveal({ slug }: { slug: string }) {
             >
               <button
                 onClick={handleOpenEnvelope}
-                className={`group relative w-full max-w-md rounded-3xl border border-white/20 bg-gradient-to-br ${theme.envelopeBg} p-8 sm:p-10 text-center shadow-2xl transition-transform active:scale-95 hover:scale-[1.02]`}
+                className={`group relative w-full max-w-md rounded-3xl border ${theme.borderClass} bg-gradient-to-br ${theme.envelopeBg} p-8 sm:p-10 text-center shadow-2xl transition-transform active:scale-95 hover:scale-[1.02]`}
               >
-                <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full shadow-xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6 bg-white/15 backdrop-blur-md border border-white/25">
-                  <MailOpen className="h-9 w-9 text-white" />
+                <div
+                  className={`mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full shadow-xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6 ${
+                    theme.isDark
+                      ? "bg-white/15 backdrop-blur-md border border-white/25 text-white"
+                      : theme.sealColor
+                  }`}
+                >
+                  <MailOpen className="h-9 w-9" />
                 </div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/75">
+                <p className={`text-xs font-semibold uppercase tracking-[0.2em] ${theme.mutedColor}`}>
                   A special delivery for
                 </p>
-                <h1 className="mt-2 text-3xl font-bold text-white">
+                <h1 className={`mt-2 text-3xl font-bold ${theme.textColor}`}>
                   {letter.recipientName}
                 </h1>
-                <p className="mt-1 text-sm text-white/80">
+                <p className={`mt-1 text-sm ${theme.mutedColor}`}>
                   From {letter.senderName}
                 </p>
 
                 <div className="mt-8 inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-bold shadow-lg transition group-hover:shadow-xl bg-white text-slate-950">
-                  <Sparkles className="h-4 w-4 text-fuchsia-600" />
+                  <Sparkles className={`h-4 w-4 ${theme.isDark ? "text-fuchsia-600" : theme.accentColor}`} />
                   <span>Tap to Open</span>
                 </div>
               </button>
