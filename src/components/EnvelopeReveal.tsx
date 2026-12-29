@@ -89,13 +89,13 @@ export function EnvelopeReveal({ slug }: { slug: string }) {
       });
       const json = await res.json();
       if (!res.ok) {
-        setError(json.error || "Incorrect PIN");
+        setError(json.error || "Incorrect passphrase");
         setUnlocking(false);
         return;
       }
       await fetchLetter();
     } catch {
-      setError("Failed to verify PIN");
+      setError("Failed to verify passphrase");
     } finally {
       setUnlocking(false);
     }
@@ -233,19 +233,18 @@ export function EnvelopeReveal({ slug }: { slug: string }) {
               For {data.recipientName}
             </h1>
             <p className="text-sm text-white/75">
-              From {data.senderName}. Enter your secret PIN to open.
+              From {data.senderName}. Enter your secret passphrase to open.
             </p>
           </div>
 
           <form onSubmit={handleUnlock} className="space-y-3">
             <input
               type="password"
-              inputMode="numeric"
-              maxLength={12}
+              maxLength={64}
               value={pin}
               onChange={(e) => setPin(e.target.value)}
-              placeholder="Enter PIN"
-              className="w-full rounded-2xl border border-white/20 bg-black/30 px-4 py-3 text-center text-xl tracking-[0.35em] text-white placeholder:text-white/40 placeholder:tracking-normal focus:border-amber-300 focus:outline-none"
+              placeholder="Enter passphrase"
+              className="w-full rounded-2xl border border-white/20 bg-black/30 px-4 py-3 text-center text-lg text-white placeholder:text-white/40 focus:border-amber-300 focus:outline-none"
               autoFocus
             />
             {error && <p className="text-xs text-rose-300">{error}</p>}

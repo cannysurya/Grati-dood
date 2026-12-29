@@ -472,15 +472,14 @@ export default function AdminStudioPage() {
               <div className="grid sm:grid-cols-2 gap-3 items-end">
                 <div>
                   <label className="block text-xs text-slate-400 mb-1">
-                    Optional 4-Digit PIN
+                    Optional Passphrase
                   </label>
                   <input
                     type="text"
-                    inputMode="numeric"
-                    maxLength={12}
+                    maxLength={64}
                     value={pin}
                     onChange={(e) => setPin(e.target.value)}
-                    placeholder="Leave blank for no PIN"
+                    placeholder="Leave blank for no passphrase"
                     className="w-full rounded-xl border border-white/15 bg-black/30 px-3.5 py-2 text-xs text-white placeholder:text-slate-500"
                   />
                 </div>

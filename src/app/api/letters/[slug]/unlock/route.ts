@@ -28,7 +28,7 @@ export async function POST(
     const body = await req.json().catch(() => ({}));
     const pin = typeof body.pin === "string" ? body.pin.trim() : "";
     if (!pin || !verifyPin(slug, pin, letter.pinHash)) {
-      return NextResponse.json({ error: "Incorrect PIN" }, { status: 401 });
+      return NextResponse.json({ error: "Incorrect passphrase" }, { status: 401 });
     }
   }
 
